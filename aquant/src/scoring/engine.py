@@ -29,12 +29,12 @@ class StockScore:
 
 class ScoringEngine:
     def __init__(self, df: pd.DataFrame, code: str, name: str):
-        self.df = df
         self.code = code
         self.name = name
         self._engine = TechnicalEngine(df)
+        self.df = self._engine.df
         self._engine.get_latest_signals()
-        self._patterns = PatternDetector.detect(df)
+        self._patterns = PatternDetector.detect(self.df)
         self._score: Optional[StockScore] = None
 
     def evaluate(self) -> StockScore:
